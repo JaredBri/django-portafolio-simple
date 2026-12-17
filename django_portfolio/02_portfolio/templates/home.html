@@ -1,0 +1,281 @@
+{% extends 'layout.html' %}
+{% load static %}
+
+{% block content %}
+<!-- Presentación -->
+<header class="row bg-black presentacion">
+
+    <div class="hero">
+        <article>
+            <h1>Hola, soy <strong>Jared Briones Arellano</strong></h1>
+            <p><strong>Estudiante de Ingenieria Informatica</strong></p>
+            <p class="espacio">
+                Apasionado por crear experiencias web modernas y accesibles.
+                Actualmente cursando la carrera de ingenieria Informatica en el Instituto
+                Técnico
+            </p>
+        </article>
+        <aside>
+            <img
+                src="{% static 'portfolio/images/profile.png' %}"
+                alt="Fotografía de perfil"
+                class="img-fluid">
+        </aside>
+    </div>
+    <a class="btn btn-primary btn-lg rounded-0 my-3" href="{% static 'portfolio/cv.pdf' %}" target="_blank">
+        Descarga mi CV
+        </a>
+</header>
+<main>
+    <!-- Sección de información personal -->
+    <section id="sobre-mi" class="sobreMi-detalle">
+        <div class="cajaTitulo">
+            <h2>SOBRE MI</h2>
+            <p>conoceme un poco mas</p>
+        </div>
+        <div class="sobreMi-flex ">
+            <article class="infoPersonal">
+                <p>
+                    <strong>Mi nombre es Jared Briones Arellano</strong> y soy estudiante de ingenieria informatica.
+                    Desde que descubrí la programación, me apasiona crear sitios web que sean 
+                    tanto funcionales como estéticamente agradables.
+                </p>
+                <p>
+                    Actualmente me encuentro perfeccionando mis conocimientos sobre Django, sus modulos 
+                    y tecnologias aplicables dentro de un proyecto, como pillow, boostrap, entre otros, con el
+                    objetivo de convertirme en un desarrollador fullStack profesional. Me gusta
+                    trabajar en equipo y aprender nuevas tecnologías.
+                </p>
+                <blockquote class="cita">
+                    «El único modo de hacer un gran trabajo es amar lo que haces.» — 
+                <span>Steve Jobs</span>
+                </blockquote>
+            </article>
+            
+            <aside class="tarjetaDatos">
+                <h3>Datos Personales</h3>
+                <ul>
+                    <li><strong>Edad:</strong> 25 años</li>
+                    <li><strong>Ciudad:</strong> Santiago, Chile</li>
+                    <li><strong>Email:</strong> yajairobriones@gmail.com</li>
+                    <li><strong>Carrera:</strong> Ingenieria Informatica</li>
+                    <li><strong>Intereses:</strong> Programar, Leer y Entrenar</li>
+                </ul>
+            </aside>
+        </div>  
+    </section>
+
+    <!-- Sección de habilidades -->
+    <section id="Habilidades" class="Habilidades-detalle">
+        <div class="cajaTitulo">
+            <h2>Habilidades</h2>
+            <p>Tecnologías y competencias</p>
+        </div>
+        <div class="habilidades-contenedor">
+            <table class="tabla-habilidades">
+                <thead>
+                    <tr>
+                        <th>tecnologías</th>
+                        <th>Nivel</th>
+                        <th>Dominio</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>HTML5</td>
+                        <td>Avanzado</td>
+                        <td><div class="barra"><span class="p90"></span></div></td>
+                    </tr>
+                    <tr>
+                        <td>CSS3</td>
+                        <td>Intermedio-Alto</td>
+                        <td><div class="barra"><span class="p80"></span></div></td>
+                    </tr>
+                        <td>JavaScript</td>
+                        <td>Intermedio</td>
+                        <td><div class="barra"><span class="p50"></span></div></td>
+                    </tr>
+                        <td>Git/Github</td>
+                        <td>Intermedio-Alto</td>
+                        <td><div class="barra"><span class="p70"></span></div></td>
+                    </tr>
+                        <td>python</td>
+                        <td>Intermedio</td>
+                        <td><div class="barra"><span class="p55"></span></div></td>
+                    </tr>
+                    </tr>
+                        <td>Django</td>
+                        <td>Intermedio-Avanzado</td>
+                        <td><div class="barra"><span class="p80"></span></div></td>
+                    </tr>
+                    </tr>
+                        <td>Jinja2</td>
+                        <td>Intermedio</td>
+                        <td><div class="barra"><span class="p55"></span></div></td>
+                    </tr>
+                    </tr>
+                        <td>Boostrap</td>
+                        <td>Intermedio</td>
+                        <td><div class="barra"><span class="p55"></span></div></td>
+                    </tr>
+                    
+                </tbody>
+            </table>
+        </div>
+        <div class="lista-habilidades">
+            <article class="tarjeta-lista">
+                <h3>Competencias Técnicas</h3>
+                <ul>
+                    <li>Maquetación responsiva</li>
+                    <li>Control de versiones con Git</li>
+                    <li>Diseño con Flexbox y Grid</li>
+                    <li>Accesibilidad web (WCAG)</li>
+                    <li>Estructuración responsable</li>
+                    <li>Conexión de proyectos y tecnologias</li>
+                </ul>
+            </article>
+            <article class="tarjeta-lista">
+                <h3>Ruta de Aprendizaje</h3>
+                <ol>
+                    <li>HTML5 y CSS3</li>
+                    <li>JavaScript ES6+</li>
+                    <li>Reac.js</li>
+                    <li>Node.js y Express</li>
+                    <li>Python</li>
+                    <li>Jinja2</li>
+                    <li>Django</li>
+                </ol>
+            </article>
+        </div>
+    </section>
+
+    <!-- Sección de proyectos -->
+    <section id="Proyectos" class="proyectos-detalle">
+        <div class="cajaTitulo">
+            <h3>Mis Proyectos</h3>
+            <p>Estos son algunos de mis proyectos.</p>
+        </div>
+
+        <div class="{% if projects %}proyectos-grid{% else %}proyectos-vacio{% endif %}">
+
+            {% for project in projects %}
+
+            <article class="tarjeta-proyecto card bg-black ">
+                <figure class="card-body">
+                    <div class="bg-purpura">
+                        <img src="{{ project.image.url }}" class="card-img-top" alt="{{ project.title }}">
+                    </div>
+
+                    <figcaption class="margen">
+                        <p class="proyecto-cat">{{ project.tipologia }}</p>
+                        <h2>{{ project.title }}</h2>
+                        <p>{{ project.description }}</p>
+
+                        {% if project.url %}
+                        <a href="{{ project.url }}" class="btn btn-light rounded-0 btn-sm" target="_blank" rel="noopener noreferrer">
+                            Visita el Proyecto </a>
+                        {% endif %}
+
+                        {% if project.video %}
+                        <a href="#videoModal{{ project.id }}" class="btn btn-light rounded-0 btn-sm" role="button" data-bs-toggle="modal" data-bs-target="#videoModal{{ project.id }}">
+                            Ver demo </a>
+                        {% endif %}
+
+                    </figcaption>
+                </figure>
+            </article>
+
+            {% empty %}
+                <div class="inexistente">
+                    <p class="mb-0">Todavía no hay proyectos registrados.</p>
+                </div>
+            {% endfor %}
+        </div>
+
+    </section>
+
+    {% for project in projects %}
+        {% if project.video %}
+        <div class="modal fade" id="videoModal{{ project.id }}" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-lg modal-dialog-centered">
+                <div class="modal-content bg-dark border-0 rounded-4 p-3 shadow-lg">
+                    <div class="d-flex justify-content-end mb-2">
+                        <button type="button" class="btn btn-light btn-sm rounded-pill px-3 fw-semibold" data-bs-dismiss="modal">
+                            Cerrar ✕
+                        </button>
+                    </div>
+                    <video class="w-100 rounded-3" controls muted preload="none">
+                        <source src="{{ project.video.url }}" type="video/mp4">
+                        Tu navegador no soporta la reproducción de video.
+                    </video>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    {% endfor %}
+
+    <!-- Sección de Conctacto -->
+    <section id="Contacto" class="Contacto-detalle">
+        <div class="cajaTitulo">
+                <h2>Contacto</h2>
+            <p>Énviame un mensaje</p>
+        </div>
+        <div class="contacto-contenedor">
+            <form action="{% url 'contacto' %}#Contacto" class="formulario" method="post">
+                {% csrf_token %}
+                {% for message in messages %}
+                <div class="alert alert-success" role="status">{{ message }}</div>
+                {% endfor %}
+                {% if form.errors %}
+                <div class="alert alert-danger" role="alert">
+                    {% for error in form.non_field_errors %}<div>{{ error }}</div>{% endfor %}
+                    {% for field in form %}{% for error in field.errors %}<div>{{ field.label }}: {{ error }}</div>{% endfor %}{% endfor %}
+                </div>
+                {% endif %}
+                <div class="d-none" aria-hidden="true">
+                    <input type="text" name="sitio_web" tabindex="-1" autocomplete="off">
+                </div>
+                <div class="fila">
+                    <div class="campo">
+                        <label for="nombre">Nombre Completo:</label>
+                        <input type="text" id="nombre" name="nombre" required maxlength="100" placeholder="Tu nombre" value="{{ form.nombre.value|default:'' }}">
+                    </div>
+                    <div class="campo">
+                        <label for="email">Correo Electrónico</label>
+                        <input type="email" id="email" name="email" required placeholder="Tu@email.com" value="{{ form.email.value|default:'' }}">
+                    </div>
+                </div>
+
+                <div class="campo">
+                    <label for="asunto">Asunto</label>
+                    <select name="asunto" id="asunto" required>
+                        <option value="">Selecciona un asunto</option>
+                        {% for valor, texto in form.instance.ASUNTOS %}
+                        <option value="{{ valor }}"{% if form.asunto.value == valor %} selected{% endif %}>{{ texto }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="mensaje">Mensaje</label>
+                    <textarea name="mensaje" id="mensaje" rows="5" 
+                    required minlength="10" maxlength="3000" placeholder="Escribe tu mensaje aqui...">{{ form.mensaje.value|default:'' }}</textarea>
+                </div>
+                <button type="submit">Enviar mensaje</button>
+            </form>
+            <aside class="info-contacto">
+                <h3>Información de Contacto</h3>
+                <ul>
+                    <li>📧 yajairobriones@gmail.com</li>
+                    <li>📍 Santiago, Chile</li>
+                    <li>📱 +56 9 2217 6893</li>
+                    <li>🌐 github.com/JaredBri</li>
+                </ul>
+            </aside>
+        </div>
+    </section>
+</main>
+
+<script src="{% static 'portfolio/js/videos.js' %}"></script>
+
+{% endblock %}
