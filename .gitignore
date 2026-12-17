@@ -1,0 +1,15 @@
+# Secretos
+.env
+
+# Bases de datos locales
+*.sqlite3
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+staticfiles/
+
+# Videos (GitHub rechaza archivos de mas de 100 MB)
+*.mp4
