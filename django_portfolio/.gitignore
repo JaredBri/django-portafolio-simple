@@ -11,5 +11,9 @@ venv/
 .venv/
 staticfiles/
 
-# Videos (GitHub rechaza archivos de mas de 100 MB)
+# Datos exportados
+datos.json
+
+# Archivos subidos (en Render se guardan en Cloudinary)
+django_portfolio/media/
 *.mp4

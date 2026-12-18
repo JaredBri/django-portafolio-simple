@@ -129,11 +129,23 @@ USE_TZ = True
 STATIC_URL = 'static/'
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 
-if not DEBUG:
-    STORAGES = {
-        'default': {'BACKEND': 'django.core.files.storage.FileSystemStorage'},
-        'staticfiles': {'BACKEND': 'whitenoise.storage.CompressedManifestStaticFilesStorage'},
-    }
+# Si existe CLOUDINARY_URL (Render), las imagenes y videos del admin van a Cloudinary;
+# si no, se guardan en la carpeta media de tu PC
+STORAGES = {
+    'default': {
+        'BACKEND': '02_portfolio.almacenamiento.CloudinaryStorage'
+        if os.environ.get('CLOUDINARY_URL')
+        else 'django.core.files.storage.FileSystemStorage'
+    },
+    'staticfiles': {
+        'BACKEND': 'django.contrib.staticfiles.storage.StaticFilesStorage'
+        if DEBUG
+        else 'whitenoise.storage.CompressedManifestStaticFilesStorage'
+    },
+}
+
+# Limite de subida para videos (los archivos grandes pasan por el disco temporal)
+DATA_UPLOAD_MAX_MEMORY_SIZE = 5 * 1024 * 1024
 
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR /'media'
@@ -154,7 +166,8 @@ SECURE_CSP = {
     'script-src': [CSP.SELF, 'https://cdn.jsdelivr.net'],
     'style-src': [CSP.SELF, 'https://cdn.jsdelivr.net', 'https://fonts.googleapis.com'],
     'font-src': [CSP.SELF, 'https://cdn.jsdelivr.net', 'https://fonts.gstatic.com'],
-    'img-src': [CSP.SELF, 'data:'],
+    'img-src': [CSP.SELF, 'data:', 'https://res.cloudinary.com'],
+    'media-src': [CSP.SELF, 'https://res.cloudinary.com'],
     'object-src': [CSP.NONE],
     'base-uri': [CSP.SELF],
     'form-action': [CSP.SELF],
